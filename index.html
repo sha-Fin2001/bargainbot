@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BargainBot — ظلّك المالي</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ============ Onboarding ============ -->
+<div id="onboarding-overlay" class="onboarding-overlay">
+
+  <button id="btn-lang-toggle-onb" class="icon-btn btn-lang-toggle onb-lang-btn" data-i18n-title="langToggleTitle">
+    <span class="lang-toggle-label">EN</span>
+  </button>
+
+  <div class="onboarding-step active" data-step="welcome">
+    <svg class="onb-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M24 4L6 12v10c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V12L24 4z" fill="url(#g0)"/>
+      <circle cx="18" cy="23" r="3" fill="#fff"/><circle cx="30" cy="23" r="3" fill="#fff"/>
+      <path d="M16 31c2.5 2.4 5.3 3.6 8 3.6s5.5-1.2 8-3.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+      <path d="M24 10v4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      <defs><linearGradient id="g0" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs>
+    </svg>
+    <h1 data-i18n="appName">BargainBot</h1>
+    <p class="onb-tagline" data-i18n="onbTagline">ظلّك المالي الذي يرصد اشتراكاتك ويتفاوض نيابةً عنك لتوفير مالك تلقائيًا.</p>
+    <button class="btn btn-primary btn-lg" data-next="consent" data-i18n="onbStartBtn">ابدأ الآن</button>
+    <p class="onb-disclaimer" data-i18n="onbDisclaimer">نسخة عرض توضيحي (Demo) — لا يوجد ربط حقيقي بأي بنك، وكل البيانات وهمية.</p>
+  </div>
+
+  <div class="onboarding-step" data-step="consent">
+    <div class="consent-card">
+      <span class="consent-bank-icon">🏦</span>
+      <h2 data-i18n="consentTitle">ربط حسابك البنكي</h2>
+      <p class="onb-sub" data-i18n="consentSub">يطلب BargainBot الصلاحيات التالية (قراءة فقط):</p>
+      <ul class="consent-list">
+        <li data-i18n="consentPermBalance">✓ عرض الرصيد الحالي</li>
+        <li data-i18n="consentPermSubs">✓ عرض حركة الاشتراكات والعقود المتكررة</li>
+        <li data-i18n="consentPermNoTransfer">✗ لا يمكنه تحويل الأموال أو تنفيذ عمليات دفع</li>
+      </ul>
+      <button class="btn btn-primary btn-lg" data-next="linking" data-i18n="consentApproveBtn">موافقة ومتابعة</button>
+      <button class="btn btn-ghost" data-next="welcome" data-i18n="backBtn">رجوع</button>
+    </div>
+  </div>
+
+  <div class="onboarding-step" data-step="linking">
+    <div class="spinner"></div>
+    <h2 data-i18n="linkingTitle">جارٍ ربط حسابك...</h2>
+    <p class="onb-sub" data-i18n="linkingSub">هذه محاكاة توضيحية فقط، لا يتم الاتصال بأي جهة حقيقية.</p>
+  </div>
+
+  <div class="onboarding-step" data-step="success">
+    <div class="success-check">✓</div>
+    <h2 data-i18n="successTitle">تم الربط بنجاح!</h2>
+    <p class="onb-sub" data-i18n="successSub">BargainBot جاهز الآن لرصد اشتراكاتك والتفاوض نيابةً عنك.</p>
+    <button class="btn btn-primary btn-lg" id="btn-enter-app" data-i18n="enterAppBtn">المتابعة إلى لوحة التحكم</button>
+  </div>
+
+</div>
+
+<!-- ============ Main App ============ -->
+<div id="app-root" class="app-root" hidden>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 4L6 12v10c0 11 7.6 19.6 18 22 10.4-2.4 18-11 18-22V12L24 4z" fill="url(#g)"/>
+        <circle cx="18" cy="23" r="3" fill="#fff"/><circle cx="30" cy="23" r="3" fill="#fff"/>
+        <path d="M16 31c2.5 2.4 5.3 3.6 8 3.6s5.5-1.2 8-3.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+        <path d="M24 10v4" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+        <defs><linearGradient id="g" x1="6" y1="4" x2="42" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-name">BargainBot</span>
+        <span class="brand-tag" data-i18n="brandTag">ظلّك المالي</span>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <button class="nav-link active" data-view="dashboard"><span data-i18n="navDashboard">لوحة التحكم</span></button>
+      <button class="nav-link" data-view="subscriptions"><span data-i18n="navSubscriptions">الاشتراكات</span></button>
+      <button class="nav-link" data-view="notifications">
+        <span data-i18n="navNotifications">الإشعارات</span>
+        <span class="badge" id="notif-badge" hidden>0</span>
+      </button>
+    </nav>
+
+    <div class="topbar-actions">
+      <div class="account-chip">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="7" width="20" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M2 10h20" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M6 4l6-2 6 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span data-i18n="linkedAccount">حساب مرتبط (تجريبي)</span>
+      </div>
+      <button id="btn-lang-toggle" class="icon-btn btn-lang-toggle" data-i18n-title="langToggleTitle">
+        <span class="lang-toggle-label">EN</span>
+      </button>
+      <button id="btn-theme-toggle" class="icon-btn" data-i18n-title="themeToggleTitle">🌙</button>
+      <button id="btn-reset-demo" class="icon-btn" data-i18n-title="resetTitle">⟲</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <!-- Dashboard View -->
+    <section id="view-dashboard" class="view active">
+      <h1 class="view-title" data-i18n="dashboardTitle">لوحة التحكم</h1>
+      <p class="view-sub" data-i18n="dashboardSub">نظرة سريعة على وضعك المالي وما وفّره لك BargainBot حتى الآن.</p>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="statBalance">الرصيد الحالي</span>
+          <span class="stat-value" id="stat-balance">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label" data-i18n="statSubCount">الاشتراكات المرصودة</span>
+          <span class="stat-value" id="stat-sub-count">0</span>
+        </div>
+        <div class="stat-card highlight">
+          <span class="stat-label" data-i18n="statSavings">إجمالي التوفير الشهري</span>
+          <span class="stat-value" id="stat-savings">0.00 ر.س</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 data-i18n="chartPanelTitle">توفيرك عبر الزمن</h2>
+        </div>
+        <div id="savings-chart" class="chart-container"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 data-i18n="scanPanelTitle">رصد الاشتراكات والعقود</h2>
+          <button id="btn-scan" class="btn btn-primary">ابدأ رصد الاشتراكات</button>
+        </div>
+        <p class="panel-desc" data-i18n="scanPanelDesc">اضغط الزر عشان يفحص BargainBot حركة حسابك ويكتشف الاشتراكات والعقود المتكررة تلقائيًا.</p>
+        <div id="scan-status" class="scan-status" hidden></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2 data-i18n="pendingNotifTitle">آخر التنبيهات المعلّقة</h2>
+        </div>
+        <div id="dashboard-notif-preview" class="notif-preview-list">
+          <p class="empty-state" data-i18n="emptyNotifDashboard">لا توجد تنبيهات معلّقة حاليًا.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subscriptions View -->
+    <section id="view-subscriptions" class="view">
+      <h1 class="view-title" data-i18n="subsTitle">الاشتراكات والعقود</h1>
+      <p class="view-sub" data-i18n="subsSub">كل الاشتراكات المرصودة من حركة حسابك. فوّض BargainBot يتفاوض نيابةً عنك.</p>
+      <div id="subscriptions-list" class="subs-grid">
+        <p class="empty-state" data-i18n="emptyNoScan">لسه ما رصدناش أي اشتراكات. روح للوحة التحكم واضغط "ابدأ رصد الاشتراكات".</p>
+      </div>
+    </section>
+
+    <!-- Notifications View -->
+    <section id="view-notifications" class="view">
+      <h1 class="view-title" data-i18n="notifTitle">الإشعارات والموافقات</h1>
+      <p class="view-sub" data-i18n="notifSub">عروض التوفير الجاهزة بانتظار موافقتك بلمسة واحدة.</p>
+      <div id="notifications-list" class="notif-list">
+        <p class="empty-state" data-i18n="emptyNotif">لا توجد إشعارات حاليًا.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Negotiation Modal -->
+<div id="negotiate-modal" class="modal-overlay" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <span id="modal-provider-name">جاري التفاوض</span>
+    </div>
+    <div class="stepper" id="stepper">
+      <div class="step" data-step="1"><span class="step-dot"></span><span class="step-label">اكتشاف الفرصة</span></div>
+      <div class="step" data-step="2"><span class="step-dot"></span><span class="step-label">التواصل مع المزوّد (API/RPA)</span></div>
+      <div class="step" data-step="3"><span class="step-dot"></span><span class="step-label">التفاوض جارٍ...</span></div>
+      <div class="step" data-step="4"><span class="step-dot"></span><span class="step-label">تم التوصل لعرض</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- Subscription Detail Modal -->
+<div id="detail-modal" class="modal-overlay" hidden>
+  <div class="modal modal-wide">
+    <div class="modal-head">
+      <span id="detail-title">تفاصيل الاشتراك</span>
+      <button id="detail-close" class="modal-close">×</button>
+    </div>
+    <div id="detail-body" class="detail-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/chart.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/negotiate.js"></script>
+<script src="assets/js/onboarding.js"></script>
+</body>
+</html>
